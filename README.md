@@ -28,16 +28,12 @@ All reported figures are in [`results/paper_results.json`](results/paper_results
 
 ## Architecture
 
-```
-image ─► RGB, 224×224 bicubic, CLIP norm ─► frozen CLIP ViT-B/32 ─► pooled z ∈ R^768 (cached once per split)
-                                                                          │
-question ─► GPT-2 BPE ("Question: …\nAnswer:") ─► token embeddings        │
-                                                     └──── concat [z ; tokens] at position 0, RMSNorm
-                                                                 │
-                         4 × pre-norm block: RoPE + QK-norm causal attention (8 heads) │ ReLU² MLP (4×)
-                                                                 │
-                       drop prefix position ─► untied LM head ─► tanh softcap 15 ─► answer tokens
-```
+<p align="center">
+  <img src="docs/echovlm_block_diagram.svg" width="100%"
+       alt="EchoVLM block diagram: a real SLAKE chest CT is preprocessed to 224x224, encoded by a frozen CLIP ViT-B/32 into a pooled 768-d embedding, placed as a prefix token before the tokenised question, passed through a 4-block trainable decoder and output head, producing the answer 'Lung Cancer'.">
+</p>
+
+The example is a real study and question from the SLAKE test set. The answer shown is the dataset's reference answer. To regenerate the diagram, run `python docs/make_block_diagram.py`.
 
 | Decoder setting | Value | Decoder setting | Value |
 |---|---|---|---|
@@ -120,7 +116,7 @@ The decoder block design is adapted from **[echovlm](https://github.com/vukadino
 * the shared evaluation and statistics protocol
 * the visual-grounding ablations
 
-Data: SLAKE (Liu et al., ISBI 2021), using the English distribution [`mdwiratathya/SLAKE-vqa-english`](https://huggingface.co/datasets/mdwiratathya/SLAKE-vqa-english). The images and annotations are not redistributed in this repository.
+Data: SLAKE (Liu et al., ISBI 2021), using the English distribution [`mdwiratathya/SLAKE-vqa-english`](https://huggingface.co/datasets/mdwiratathya/SLAKE-vqa-english). The dataset is not redistributed here. The only exception is one downscaled test image, embedded in the block diagram for illustration.
 
 Released under the [MIT licence](LICENSE).
 
