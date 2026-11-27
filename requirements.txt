@@ -1,0 +1,16 @@
+# Versions used in the paper (Table S7): Python 3.12, PyTorch 2.11 / CUDA 12.8,
+# Transformers 5.13.1, PEFT 0.19.1, Datasets 4.0.0, NumPy 2.0.2
+torch>=2.4
+transformers>=4.45
+datasets>=3.0
+peft>=0.13
+bitsandbytes>=0.43 ; platform_system == "Linux"   # paged 8-bit AdamW for the PaliGemma baseline
+accelerate>=0.34
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+pillow>=10.0
+tqdm>=4.66
+psutil>=5.9
+streamlit>=1.38
+pytest>=8.0

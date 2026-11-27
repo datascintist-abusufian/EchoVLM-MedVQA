@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "echovlm-medvqa"
+version = "0.1.0"
+description = "EchoVLM: a resource-efficient vision-language pipeline for medical visual question answering (SLAKE)"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Mingbo Niu" }, { name = "Md Abu Sufian", email = "m.sufian@uel.ac.uk" }]
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.4", "transformers>=4.45", "datasets>=3.0", "peft>=0.13", "accelerate>=0.34",
+  "numpy>=1.26", "scipy>=1.11", "pandas>=2.0", "pillow>=10.0", "tqdm>=4.66", "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+baseline = ["bitsandbytes>=0.43"]
+app = ["streamlit>=1.38"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

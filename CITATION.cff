@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying manuscript."
+title: "EchoVLM: A Resource-Efficient Vision-Language Pipeline for Medical Visual Question Answering"
+type: software
+version: 0.1.0
+date-released: 2026-11-27
+license: MIT
+repository-code: "https://github.com/datascintist-abusufian/EchoVLM-MedVQA"
+authors:
+  - family-names: Niu
+    given-names: Mingbo
+    affiliation: "University of East London"
+  - family-names: Sufian
+    given-names: Md Abu
+    email: m.sufian@uel.ac.uk
+    affiliation: "IVR Low Carbon Research Institute, Chang'an University; University of East London"
+keywords:
+  - medical visual question answering
+  - vision-language models
+  - SLAKE
+  - parameter-efficient fine-tuning
+  - LoRA
+  - paired significance testing
+references:
+  - type: software
+    title: "echovlm"
+    authors:
+      - family-names: Vukadinovic
+        given-names: Milos
+    repository-code: "https://github.com/vukadinovic936/echovlm"
+    license: MIT
