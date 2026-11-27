@@ -30,7 +30,10 @@ def load_scan_b64(index: int = 0) -> str:
 
 B64 = load_scan_b64()
 
-W, H = 1280, 840
+W, H = 1280, 880
+# Official SLAKE annotation for this study (imgs/xmlab102/detection.json, 512 x 512 pixels):
+# {"Lung Cancer": [x=289, y=301, w=17, h=22]}; the segmentation mask (label 245) has the same extent.
+LESION = (289, 301, 17, 22)
 FONT = "Helvetica, Arial, sans-serif"
 C = {
     "frozen": ("#E3EEFB", "#2E6FB7"),
@@ -184,13 +187,23 @@ lines(872, Y3 + 54, ["drop prefix position", "RMSNorm", "untied LM head 768 → 
 
 arrow([(982, Y3 + 95), (1018, Y3 + 95)])
 
-box(1020, Y3, 240, 190, "out")
-text(1140, Y3 + 26, "Answer", size=15, weight="bold")
-text(1140, Y3 + 82, "“Lung Cancer”", size=24, weight="bold", color="#1E6B2A")
-lines(1140, Y3 + 120, ["SLAKE reference answer", "for this question; scored by", "normalised exact match"], size=12, color="#2E5E33")
+box(1020, Y3, 240, 245, "out")
+text(1140, Y3 + 24, "Answer", size=15, weight="bold")
+text(1140, Y3 + 50, "“Lung Cancer”", size=21, weight="bold", color="#1E6B2A")
+IMG, IX, IY = 130, 1075, Y3 + 62
+scan(IX, IY, IMG)
+k = IMG / 512
+lx, ly, lw, lh = (IX + LESION[0] * k, IY + LESION[1] * k, LESION[2] * k, LESION[3] * k)
+cx, cy = lx + lw / 2, ly + lh / 2
+els.append(f'<rect x="{lx:.1f}" y="{ly:.1f}" width="{lw:.1f}" height="{lh:.1f}" fill="#FF2020" fill-opacity="0.55" stroke="#FF2020" stroke-width="1"/>')
+els.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="11" fill="none" stroke="#FF2020" stroke-width="2.2"/>')
+els.append(f'<polyline points="{cx + 8:.1f},{cy + 8:.1f} {IX + IMG - 6},{IY + IMG - 14}" fill="none" stroke="#FF2020" stroke-width="1.6"/>')
+text(IX + IMG - 4, IY + IMG - 4, "cancer", size=11, weight="bold", anchor="end", color="#FF4040")
+text(1140, IY + IMG + 18, "Lung cancer: left lung (image right)", size=12, weight="bold", color="#B00000")
+lines(1140, IY + IMG + 34, ["red mark = SLAKE expert annotation", "SLAKE reference answer, scored by exact match"], size=10, color="#2E5E33", gap=13)
 
 # ------------------------------------------------------------------ legend / footer
-LY = 790
+LY = 838
 for i, (k, lab) in enumerate([("frozen", "frozen (no gradients)"), ("train", "trainable"),
                                ("data", "data / preprocessing"), ("out", "output")]):
     x = 30 + i * 230
