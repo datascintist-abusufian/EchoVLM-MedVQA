@@ -1,0 +1,41 @@
+{
+  "_note": "Figures as reported in the manuscript (single run, seed 42). Reproduced runs are written to results/summary.json by scripts/compare_systems.py.",
+  "accuracy_table": [
+    {"system": "EchoVLM, free generation", "params_end_to_end_M": 193.0, "overall": 74.65, "wilson_ci": "[71.94, 77.17]", "clustered_ci": "[72.22, 77.03]", "closed": 84.51, "open": 69.69},
+    {"system": "EchoVLM, answer ranking", "params_end_to_end_M": 193.0, "overall": 75.68, "wilson_ci": "[73.01, 78.17]", "clustered_ci": null, "closed": 84.51, "open": 71.25},
+    {"system": "PaliGemma-3B + LoRA", "params_end_to_end_M": 2925.4, "overall": 73.89, "wilson_ci": "[71.17, 76.45]", "clustered_ci": "[71.13, 76.55]", "closed": 85.35, "open": 68.13},
+    {"system": "PaliGemma-3B zero-shot", "params_end_to_end_M": 2925.4, "overall": 34.12, "wilson_ci": "[31.33, 37.02]", "clustered_ci": null, "closed": 60.00, "open": 21.10},
+    {"system": "Answer-prior control, untrained", "params_end_to_end_M": 0, "overall": 41.56, "wilson_ci": "[38.62, 44.56]", "clustered_ci": null, "closed": 58.31, "open": 33.14},
+    {"system": "Majority-class baseline", "params_end_to_end_M": 0, "overall": 16.49, "wilson_ci": "[14.38, 18.85]", "clustered_ci": null, "closed": null, "open": null}
+  ],
+  "closed_ended_confusion": {
+    "EchoVLM": {"TP": 148, "FP": 28, "FN": 27, "TN": 152},
+    "PaliGemma-3B + LoRA": {"TP": 149, "FP": 26, "FN": 26, "TN": 154}
+  },
+  "closed_ended_metrics": {
+    "EchoVLM": {"accuracy": 84.51, "precision": 84.09, "recall": 84.57, "specificity": 84.44, "f1": 84.33, "mcc": 0.690},
+    "PaliGemma-3B + LoRA": {"accuracy": 85.35, "precision": 85.14, "recall": 85.14, "specificity": 85.56, "f1": 85.14, "mcc": 0.707}
+  },
+  "paired_contingency": {"both_correct": 694, "echovlm_only": 98, "baseline_only": 90, "both_wrong": 179},
+  "mcnemar": {
+    "all":    {"n": 1061, "b": 98, "c": 90, "chi2": 0.261, "p": 0.610, "p_cluster_permutation": 0.676},
+    "closed": {"n": 355,  "b": 24, "c": 27, "chi2": 0.078, "p": 0.779, "p_cluster_permutation": 0.800},
+    "open":   {"n": 706,  "b": 74, "c": 63, "chi2": 0.730, "p": 0.393, "p_cluster_permutation": 0.457},
+    "cohen_kappa": 0.536, "agreement_pct": 82.28, "paired_difference_pp": 0.75, "ci_pp": [-1.78, 3.29]
+  },
+  "grounding_ablations": [
+    {"condition": "Full model, pooled embedding", "overall": 74.65, "closed": 84.51, "open": 69.69, "modality": 100.00, "organ": 82.63, "position": 43.46, "abnormality": 43.37},
+    {"condition": "Zero embedding at evaluation", "overall": 49.39, "closed": 58.59, "open": 44.76, "modality": 41.51, "organ": 53.89, "position": 31.31, "abnormality": 23.47},
+    {"condition": "Shuffled image embedding", "overall": 45.43, "closed": 59.44, "open": 38.39, "modality": 28.30, "organ": 45.21, "position": 31.31, "abnormality": 31.12},
+    {"condition": "Answer-prior control, no image", "overall": 41.56, "closed": 58.31, "open": 33.14}
+  ],
+  "computational_cost": {
+    "echovlm_cpu_end_to_end_mean_s": 0.4550, "echovlm_cpu_end_to_end_p95_s": 0.6713,
+    "echovlm_gpu_end_to_end_mean_s": 0.0496, "echovlm_gpu_decoder_only_mean_s": 0.0203,
+    "paligemma_gpu_decoder_only_mean_s": 0.1628, "paligemma_cpu": "not feasible within 13.6 GB host memory at float32",
+    "echovlm_peak_vram_gb": 1.226, "echovlm_weights_fp32_gb": 0.772, "paligemma_weights_fp32_gb": 11.702
+  },
+  "parameters": {"decoder_trainable": 105506304, "clip_encoder_frozen": 87456000, "end_to_end": 192962304, "paligemma_3b": 2925383408, "ratio": 15.2},
+  "training": {"epochs_run": 14, "best_epoch": 10, "best_val_loss": 0.2501, "wall_clock_min": 35.0},
+  "error_taxonomy": {"Wrong entity": 172, "Binary flip": 55, "Verbose drift": 19, "Substring or granularity mismatch": 15, "Partial multi-label": 8}
+}
