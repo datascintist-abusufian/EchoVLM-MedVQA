@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# large artefacts - publish weights via a release or the Hugging Face Hub instead
+cache/
+runs/
+*.pt
+*.bin
+*.safetensors
+
+# generated per-item predictions (keep paper_results.json)
+results/predictions_*.csv
+results/summary.json
