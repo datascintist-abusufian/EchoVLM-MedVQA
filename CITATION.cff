@@ -1,25 +1,30 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the accompanying manuscript."
-title: "EchoVLM: A Resource-Efficient Vision-Language Pipeline for Medical Visual Question Answering"
+title: "EchoVLM: Compact Prefix-Conditioned Generation for Medical Visual Question Answering with Cluster-Aware Evaluation and Visual-Dependence Analysis"
 type: software
-version: 0.1.0
-date-released: 2026-11-27
+version: 1.0.0
+date-released: 2026-12-01
 license: MIT
 repository-code: "https://github.com/datascintist-abusufian/EchoVLM-MedVQA"
 authors:
   - family-names: Niu
     given-names: Mingbo
     affiliation: "University of East London"
+  - family-names: Patel
+    given-names: Krish Rakeshbhai
+    affiliation: "University of East London"
   - family-names: Sufian
     given-names: Md Abu
     email: m.sufian@uel.ac.uk
+    orcid: "https://orcid.org/0009-0007-3503-6942"
     affiliation: "IVR Low Carbon Research Institute, Chang'an University; University of East London"
 keywords:
   - medical visual question answering
   - vision-language models
+  - prefix conditioning
   - SLAKE
-  - parameter-efficient fine-tuning
-  - LoRA
+  - visual grounding
+  - clustered statistical inference
   - paired significance testing
 references:
   - type: software
